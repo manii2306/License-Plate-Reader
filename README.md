@@ -11,6 +11,7 @@ pipeline_tag: object-detection
 ---
 
 # License Plate Reader
+**Live demo:** [Try it here] (https://license-plate-reader-4s5i7djwdykuq42yxieqmz.streamlit.app)
 
 YOLOv8 model that detects license plates and outputs the license number in any provided image.
 
