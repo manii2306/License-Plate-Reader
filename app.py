@@ -76,8 +76,8 @@ def text_read(img):
     return "".join(r[1] for r in results)
 
 
-def sort_letters_numbers(text):
-    return ''.join(re.findall(r'[A-Z]', text)) + ''.join(re.findall(r'[0-9]', text))
+# def sort_letters_numbers(text):
+#     return ''.join(re.findall(r'[A-Z]', text)) + ''.join(re.findall(r'[0-9]', text))
 
 
 def crop_plate(img, label):
@@ -111,7 +111,7 @@ if file is not None:
         label = results[0].boxes.xyxy[0].cpu().numpy()
         cropped = crop_plate(image_bgr, label)
         cleaned = clean_binary_contours(preprocess_plate(cropped))
-        text = sort_letters_numbers(text_read(cleaned))
+        text = text_read(cleaned)
 
         col1, col2 = st.columns(2)
         col1.image(annotated, caption="Detected plate")
