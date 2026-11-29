@@ -93,10 +93,25 @@ def crop_plate(img, label):
 
 
 # ---------- UI ----------
+# ---------- UI ----------
 st.title("License Plate Reader")
-st.write("Upload an image of any vehicle. YOLOv8 finds the plate and EasyOCR reads it.")
 
-file = st.file_uploader("Upload an imageof any vehicle", type=["jpg", "jpeg", "png"])
+st.write(
+    "Upload an image of any vehicle. YOLOv8 finds the plate "
+    "and EasyOCR reads it."
+)
+
+# Display an explanatory image
+st.image(
+    "images/how_it_works.png",
+    caption="How the License Plate Recognition system works",
+    use_container_width=True
+)
+
+file = st.file_uploader(
+    "Upload an image of any vehicle",
+    type=["jpg", "jpeg", "png"]
+)
 
 if file is not None:
     data = np.frombuffer(file.read(), np.uint8)
