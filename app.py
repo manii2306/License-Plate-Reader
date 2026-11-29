@@ -103,7 +103,7 @@ st.write(
 
 # Display an explanatory image
 st.image(
-    "images/how_it_works.png",
+    "images2/how_it_works.jpeg",
     caption="How the License Plate Recognition system works",
     use_container_width=True
 )
